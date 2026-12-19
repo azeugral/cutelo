@@ -1,0 +1,65 @@
+/* Cutelo — base compartilhada (pitch + app) */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root{
+  --papel:#F3EFE6;
+  --papel-2:#EAE4D7;
+  --azulejo:#FBFAF6;
+  --tinta:#1B1A17;
+  --tinta-2:#4A463F;
+  --linha:#D6CEBE;
+  --boi:#9E1B1B;
+  --boi-esc:#7A1313;
+  --verde:#2F5D3A;
+  --ambar:#B7791F;
+  --ease:cubic-bezier(.16,.84,.32,1);
+  --t:.32s;
+  --display:'Archivo',sans-serif;
+  --texto:'IBM Plex Sans',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--texto);background:var(--papel);color:var(--tinta);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+
+/* botões: retos, sombra dura que afunda no clique */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.4em;
+  font-family:var(--display);font-stretch:112%;font-weight:700;font-size:.95rem;letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  border:2px solid var(--tinta);background:var(--tinta);color:var(--papel);box-shadow:4px 4px 0 var(--boi);
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),background var(--t) var(--ease),color var(--t) var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--boi)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--boi);transition-duration:.12s}
+.btn.claro{background:var(--azulejo);color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.btn.claro:hover{box-shadow:6px 6px 0 var(--tinta)}
+.btn.claro:active{box-shadow:1px 1px 0 var(--tinta)}
+.btn.boi{background:var(--boi);border-color:var(--boi);box-shadow:4px 4px 0 var(--tinta)}
+.btn.boi:hover{box-shadow:6px 6px 0 var(--tinta)}
+.btn.boi:active{box-shadow:1px 1px 0 var(--tinta)}
+.btn.sm{min-height:38px;padding:.45em .9em;font-size:.82rem;box-shadow:3px 3px 0 var(--boi)}
+.btn.claro.sm{box-shadow:3px 3px 0 var(--tinta)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--boi);outline-offset:3px}
+
+/* etiqueta de balança — a peça-assinatura */
+.etq{background:var(--azulejo);border:2px solid var(--tinta);position:relative;display:flex;flex-direction:column;
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.etq-topo{display:flex;justify-content:space-between;align-items:center;gap:.75rem;background:var(--tinta);color:var(--papel);padding:.55rem .85rem;
+  font-family:var(--display);font-stretch:115%;font-weight:700;font-size:.9rem}
+.etq-topo span{font-family:var(--mono);font-weight:400;font-size:.72rem;opacity:.75;white-space:nowrap}
+.etq-campos{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed var(--tinta)}
+.etq-campo{padding:.5rem .85rem;border-right:1px dashed var(--tinta);border-top:1px dashed var(--tinta)}
+.etq-campo:nth-child(2n){border-right:0}
+.etq-campo:nth-child(-n+2){border-top:0}
+.etq-campo small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.etq-campo b{font-family:var(--texto);font-weight:600;font-size:.92rem}
+.etq-total{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:.7rem .85rem .8rem}
+.etq-total small{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);display:block}
+.etq-valor{font-family:var(--mono);font-weight:700;font-size:1.65rem;line-height:1;color:var(--boi)}
+.barras{height:30px;width:86px;flex:none;background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 4px,var(--tinta) 4px 5px,transparent 5px 8px,var(--tinta) 8px 11px,transparent 11px 12px)}
+
+.mono{font-family:var(--mono)}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cutelo · MVP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1A17'/%3E%3Cpath d='M6 9h17v11H6z' fill='%23F3EFE6'/%3E%3Ccircle cx='19' cy='12.5' r='1.6' fill='%231B1A17'/%3E%3Cpath d='M9 20h4v6H9z' fill='%239E1B1B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#1B1A17"/><path d="M6 9h17v11H6z" fill="#F3EFE6"/><circle cx="19" cy="12.5" r="1.6" fill="#1B1A17"/><path d="M9 20h4v6H9z" fill="#9E1B1B"/></svg><span>CUTELO</span></a>
+    <div class="modo" role="tablist" aria-label="Visão">
+      <a href="#acougue/painel" data-modo="acougue">Açougue</a>
+      <a href="#freela/turnos" data-modo="freela">Açougueiro</a>
+    </div>
+    <button class="reset" data-acao="reset" title="Volta os dados de exemplo ao início">Reiniciar demo</button>
+  </div>
+</header>
+<nav class="abas"><div class="abas-in" id="abas"></div></nav>
+<main id="tela"></main>
+<nav class="nav-baixo" id="navBaixo"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
