@@ -158,12 +158,12 @@ function telaPainel() {
     <div class="kpi"><small>Próximos turnos</small><b>${proximos.length}</b></div>
     <div class="kpi"><small>Candidatos esperando</small><b>${cands}</b></div>
     <div class="kpi"><small>Para avaliar</small><b>${pend.length}</b></div>
-    <div class="kpi"><small>Gasto em dezembro</small><b>${brl(gasto).replace(',00', '')}</b></div>
+    <div class="kpi"><small>Gasto no mês</small><b>${brl(gasto).replace(',00', '')}</b></div>
   </div>
   <div class="duas-col">
     <div>
       <div class="card"><div class="card-cab"><h2>Turnos</h2><a class="btn claro sm" href="#acougue/publicar">Novo</a></div>
-        <div>${ts.length ? ts.slice().reverse().sort((a, b) => passou(a.data) - passou(b.data) || a.data.localeCompare(b.data)).map(t => {
+        <div>${ts.length ? ts.slice().sort((a, b) => passou(a.data) - passou(b.data) || (passou(a.data) ? b.data.localeCompare(a.data) : a.data.localeCompare(b.data))).map(t => {
           const st = stAcougue(t), p = t.contratado && pessoa(t.contratado);
           const d = dt(t.data);
           return `<a class="linha" href="#acougue/turno/${t.id}">
@@ -179,7 +179,7 @@ function telaPainel() {
       <div class="card"><div class="card-cab"><h2>Favoritos</h2><a class="btn claro sm" href="#acougue/acougueiros">Buscar</a></div>
         <div>${favs.map(a => `<a class="mini" href="#acougue/perfil/${a.id}"><div class="ini">${iniciais(a.nome)}</div><div><b>${esc(a.nome)}</b><span>${Object.keys(a.esp).map(f => FUNCOES[f].nome).slice(0, 2).join(' · ')}</span></div><span class="nota">${notaGeral(a).toFixed(1).replace('.', ',')}</span></a>`).join('')}</div>
       </div>
-      <div class="card"><div class="card-cab"><h2>Livres neste sábado</h2></div>
+      <div class="card"><div class="card-cab"><h2>Livres esta semana</h2></div>
         <div>${S.acougueiros.filter(a => !favs.includes(a)).slice(0, 4).map(a => `<a class="mini" href="#acougue/perfil/${a.id}"><div class="ini">${iniciais(a.nome)}</div><div><b>${esc(a.nome)}</b><span>${a.km.toFixed(1).replace('.', ',')} km · ${a.anos} anos</span></div>${a.turnos ? `<span class="nota">${notaGeral(a).toFixed(1).replace('.', ',')}</span>` : '<span class="mono" style="font-size:.72rem;color:var(--boi)">NOVO</span>'}</a>`).join('')}</div>
       </div>
     </div>
@@ -357,7 +357,7 @@ function telaGanhos() {
   const prox = turnosParaMim().filter(t => t.status === 'confirmado').reduce((s, t) => s + t.valor, 0);
   return `<div class="celular">
     <div class="quem"><div><h1>Ganhos</h1><p>Pix na chave cadastrada · CPF ***.481.***-07</p></div></div>
-    <div class="card"><div class="ganho-total"><small>Recebido em dezembro</small><b>${brl(total)}</b><small>+ ${brl(prox)} dos turnos confirmados</small></div></div>
+    <div class="card"><div class="ganho-total"><small>Recebido no mês</small><b>${brl(total)}</b><small>+ ${brl(prox)} dos turnos confirmados</small></div></div>
     <div class="card" style="margin-top:1.2rem"><div class="card-cab"><h2>Pagamentos</h2></div>
       <div>${S.pix.map(p => `<div class="pix"><div>${esc(p.loja)}<br><span>${FUNCOES[p.funcao].nome} · ${fmtDia(p.data)}</span></div><div><b>${brl(p.valor)}</b><div class="st" style="color:${p.st === 'pago' ? 'var(--verde)' : 'var(--ambar)'}">${p.st === 'pago' ? 'Pix enviado' : 'Liberando'}</div></div></div>`).join('')}</div>
     </div>

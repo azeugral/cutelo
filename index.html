@@ -81,12 +81,12 @@ section.escuro{background:var(--tinta);color:var(--papel)}
 .conta .linhas div:last-child{border-bottom:0}
 
 /* referências */
-.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.ref{border:2px solid var(--tinta);background:var(--azulejo);padding:1.4rem 1.3rem;display:flex;flex-direction:column;gap:.55rem}
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.2rem;row-gap:1.2rem}
+.ref{border:2px solid var(--tinta);background:var(--azulejo);padding:1.4rem 1.3rem;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:.55rem}
 .ref h3{font-size:1.15rem}
 .ref .onde{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2)}
 .ref p{font-size:.93rem}
-.ref .leva{margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--tinta);font-size:.88rem}
+.ref .leva{padding-top:.8rem;border-top:1px dashed var(--tinta);font-size:.88rem}
 .ref .leva b{color:var(--boi)}
 
 /* diferenciais */
@@ -179,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="fenda"></div>
     <div class="saida">
       <div class="etq">
-        <div class="etq-topo">Casa de Carnes Primavera <span>Nº 0418</span></div>
+        <div class="etq-topo">Carnes Primavera <span>Nº 0418</span></div>
         <div class="etq-campos">
           <div class="etq-campo"><small>Função</small><b>Balcão</b></div>
           <div class="etq-campo"><small>Data</small><b>Sáb 21/12</b></div>
@@ -203,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div class="etq">
         <div class="etq-topo">Mercado São Judas <span>Nº 0420</span></div>
         <div class="etq-campos">
-          <div class="etq-campo"><small>Função</small><b>Churrasco · evento</b></div>
+          <div class="etq-campo"><small>Função</small><b>Churrasco</b></div>
           <div class="etq-campo"><small>Data</small><b>Dom 22/12</b></div>
           <div class="etq-campo"><small>Turno</small><b>10h–18h</b></div>
           <div class="etq-campo"><small>Distância</small><b>6,8 km</b></div>
