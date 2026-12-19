@@ -158,7 +158,7 @@ function telaPainel() {
     <div class="kpi"><small>Próximos turnos</small><b>${proximos.length}</b></div>
     <div class="kpi"><small>Candidatos esperando</small><b>${cands}</b></div>
     <div class="kpi"><small>Para avaliar</small><b>${pend.length}</b></div>
-    <div class="kpi"><small>Gasto no mês</small><b>${brl(gasto).replace(',00', '')}</b></div>
+    <div class="kpi"><small>Gasto no mês</small><b>${brl(Math.round(gasto)).replace(',00', '')}</b></div>
   </div>
   <div class="duas-col">
     <div>
